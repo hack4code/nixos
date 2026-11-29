@@ -1,4 +1,4 @@
-{ pkgs, nixOSVersion, ... }:
+{ pkgs, ... }:
 
 {
     services = {
@@ -12,19 +12,13 @@
             enable = true;
             nssmdns4 = true;
             nssmdns6 = true;
-        } // (if nixOSVersion == "26.11" then {
             settings = {
                 publish = {
                     disable-publishing = false;
                     publish-addresses = true;
                 };
             };
-        } else {
-            publish = {
-                enable = true;
-                userServices = true;
-            };
-        });
+        };
 
         acpid = {
             enable = true;

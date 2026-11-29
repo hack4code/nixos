@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, nixOSVersion, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 let
     eGPUPciID = config.eGPUPciID;
@@ -51,6 +51,7 @@ in
             enable = true;
 
             capSysNice = true;
+            enableWsi = true;
 
             args = [
                 "--rt"
@@ -59,11 +60,7 @@ in
                 "--backend wayland"
                 "--prefer-vk-device ${eGPUPciID}"
             ];
-        } // (if nixOSVersion == "26.11" then {
-            enableWsi = true;
-        }
-        else {
-        });
+        };
     };
 }
 

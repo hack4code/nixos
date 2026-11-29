@@ -27,7 +27,7 @@
         };
 
         nixpkgs-stable = {
-            url = "github:NixOS/nixpkgs/nixos-26.05";
+            url = "github:NixOS/nixpkgs/nixos-26.11";
         };
 
         home-manager = {
@@ -36,7 +36,7 @@
         };
 
         home-manager-stable = {
-            url = "github:nix-community/home-manager/release-26.05";
+            url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs-stable";
         };
 
@@ -96,7 +96,7 @@
                     inherit pkgs-stable;
                     inherit pkgs-unstable;
                     inherit inputs;
-                    nixOSVersion = "26.05";
+                    nixOSVersion = "26.11";
                 };
 
                 modules = modules-base ++ [
@@ -109,7 +109,7 @@
                     inherit pkgs-stable;
                     inherit pkgs-unstable;
                     inherit inputs;
-                    nixOSVersion = "26.11";
+                    nixOSVersion = "27.05";
                 };
 
                 modules = modules-base ++ [

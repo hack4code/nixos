@@ -1,4 +1,4 @@
-{ config, pkgs, nixOSVersion, ... }:
+{ config, pkgs, ... }:
 
 let
     timeZone = config.timeZone;
@@ -96,11 +96,8 @@ in
         ./home-manager/yazi.nix
         ./home-manager/zathura.nix
         ./home-manager/zsh.nix
-    ] ++ (if nixOSVersion == "26.11" then
-    [
         ./modules/greetd.nix
-    ] else [
-    ]);
+    ];
 
     time = {
         timeZone = timeZone;

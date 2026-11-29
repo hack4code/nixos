@@ -10,7 +10,7 @@ in
     home-manager.users.${userName} = { lib, ... }:
     {
         home = {
-            stateVersion = nixOSVersion;
+            stateVersion = "26.11";
 
             enableNixpkgsReleaseCheck = false;
             preferXdgDirectories = true;
