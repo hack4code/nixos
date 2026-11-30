@@ -158,11 +158,11 @@ in
                     PreventInstalls = true;
                     Remove = [
                         "Bing"
-                        "DuckDuckGo"
                         "Ecosia"
                         "Perplexity"
                         "Startpage"
                         "Wikipedia (en)"
+                        # "DuckDuckGo"
                     ];
                 };
 
