@@ -44,7 +44,7 @@
         };
 
         noctalia = {
-            url = "github:noctalia-dev/noctalia/v5.6.0";
+            url = "github:noctalia-dev/noctalia/cachix";
         };
 
         nixos-hardware = {
@@ -56,7 +56,7 @@
         };
 
         luciole = {
-            url = "github:noctalia-dev/luciole";
+            url = "github:noctalia-dev/luciole/cachix";
         };
     };
 

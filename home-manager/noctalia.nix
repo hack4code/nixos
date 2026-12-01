@@ -95,7 +95,7 @@ in
                         lock-and-suspend = {
                             action = "lock_and_suspend";
                             enabled = true;
-                            timeout = 5400;
+                            timeout = 9000;
                             resume_command = "swayctl resume suspend";
                         };
                     };
