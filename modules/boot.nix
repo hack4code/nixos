@@ -140,6 +140,7 @@ in
         blacklistedKernelModules = [
             "xe"
             "i2c_i801"
+            "hid_nintendo"
         ];
 
         tmp = {
