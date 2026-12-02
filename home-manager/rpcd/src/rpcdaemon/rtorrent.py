@@ -1,3 +1,4 @@
+import logging
 from typing import Iterator
 from typing import Any
 import json
@@ -13,6 +14,7 @@ __all__ = [
 ]
 
 
+logger = logging.getLogger("app")
 RTORRENT_RPC_SOCK = f'{Path.home()}/.local/share/rtorrent/session/rpc.socket'
 
 NULL = b'\x00'
@@ -165,6 +167,7 @@ class RTorrent:
 
 
 def add_torrent_to_rtorrent(magnet: str) -> None:
+    logger.info(f"rtorrent: [{magnet}]")
     r = RTorrent()
     r.add_magnet(magnet)
 

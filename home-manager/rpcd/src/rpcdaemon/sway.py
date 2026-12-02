@@ -639,8 +639,8 @@ def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
 
 
 def resume_system() -> None:
-    set_monitor_power("thinkpad", "on")
-    set_monitor_power("samsung", "on")
+    # set_monitor_power("thinkpad", "on")
+    # set_monitor_power("samsung", "on")
     workspace_focus = find_workspace_focused() or "1"
     restart_container_linode()
     resume_ncmpcpp()

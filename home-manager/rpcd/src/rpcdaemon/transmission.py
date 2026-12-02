@@ -1,6 +1,9 @@
+import logging
 import subprocess
 
 import httpx
+
+from .firefox import open_url_remote
 
 
 __all__ = [
@@ -9,6 +12,7 @@ __all__ = [
 ]
 
 
+logger = logging.getLogger("app")
 TRANSMISSIONS_RPC_URL = "http://:@10.0.0.1:9091/transmission/rpc"
 
 
@@ -48,6 +52,8 @@ def add_torrent_to_transmission(magnet: str,
         case 200:
             response = r.json()
             if response["result"] == "success":
+                logger.info(f"transmission: [{magnet}]")
+                open_url_remote("http://10.0.0.1:9091/transmission/web/")
                 return
             raise TransmissionError(200, str(response))
 

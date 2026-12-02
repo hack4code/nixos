@@ -16,7 +16,6 @@ from fastapi.responses import JSONResponse
 
 from .mpc import reload_mpd
 from .notify import send_notify
-from .firefox import open_url_remote
 from .youtube import (
     download_song_from_youtube,
     download_video_from_youtube,
@@ -273,16 +272,13 @@ def transmission_download_movie(tasks: BackgroundTasks):
 @app.post("/transmission/torrent")
 def transmission_add_torrent(transmission: Transmission):
     magnet = transmission.magnet
-    logger.info(f"torrent [{magnet}]")
     add_torrent_to_transmission(magnet)
-    open_url_remote("http://10.0.0.1:9091/transmission/web/")
     return {"status": "success"}
 
 
 @app.post("/rtorrent/torrent")
 def rtorrent_add_torrent(rtorrent: RTorrent):
     magnet = rtorrent.magnet
-    logger.info(f"torrent [{magnet}]")
     add_torrent_to_rtorrent(magnet)
     return {"status": "success"}
 
