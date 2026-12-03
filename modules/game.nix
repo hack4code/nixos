@@ -4,6 +4,8 @@ let
     eGPUPciID = config.eGPUPciID;
 in
 {
+    hardware.xpadneo.enable = true;
+
     environment.systemPackages = with pkgs; [
         /* wine */
         wine-wayland

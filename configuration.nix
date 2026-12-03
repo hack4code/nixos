@@ -99,6 +99,9 @@ in
         ./home-manager/zsh.nix
     ];
 
+    # assertions = lib.mkForce [ ];
+    # assertions = lib.mkForce (builtins.filter (v: !(lib.hasInfix "hardware.graphics.enable32Bit" v.message)) config.assertions);
+
     time = {
         timeZone = timeZone;
         hardwareClockInLocalTime = false;

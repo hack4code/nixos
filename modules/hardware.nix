@@ -65,10 +65,10 @@
             # enable32Bit = true;
             extraPackages = with pkgs; [
                 intel-media-driver
-                    vpl-gpu-rt
-                    mesa
-                    libva
-                    libva-utils
+                vpl-gpu-rt
+                mesa
+                libva
+                libva-utils
             ];
         };
 
@@ -92,6 +92,9 @@
                     KernelExperimental = true;
                     DiscoverableTimeout = 180;
                     FastConnectable = true;
+                    /* xbox controller */
+                    Privacy = "device";
+                    JustWorksRepairing = "always";
                 };
             };
         };
