@@ -97,7 +97,6 @@ in
         ./home-manager/yazi.nix
         ./home-manager/zathura.nix
         ./home-manager/zsh.nix
-        ./home-manager/luciole.nix
     ];
 
     time = {
