@@ -30,7 +30,7 @@ in
             configfile = ./kernel/config;
         };
 
-        consoleLogLevel = 5;
+        consoleLogLevel = 3;
 
         kernelParams = lib.mkForce [
             /* root */
