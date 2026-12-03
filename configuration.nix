@@ -56,8 +56,8 @@ in
         ./modules/user.nix
         ./modules/udev.nix
         ./modules/weechat.nix
+        ./modules/greetd.nix
         ./modules/wg-quick.nix
-        ./modules/kmscon.nix
         ./home-manager/btop.nix
         ./home-manager/direnv.nix
         ./home-manager/downmovie.nix
@@ -97,7 +97,6 @@ in
         ./home-manager/yazi.nix
         ./home-manager/zathura.nix
         ./home-manager/zsh.nix
-        ./modules/greetd.nix
         ./home-manager/luciole.nix
     ];
 
