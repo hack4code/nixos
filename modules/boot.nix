@@ -33,6 +33,7 @@ in
         consoleLogLevel = 3;
 
         kernelParams = lib.mkForce [
+            "loglevel=3"
             /* root */
             "root=fstab"
             "rootfstype=ext4"
