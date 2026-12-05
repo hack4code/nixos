@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
     # environment.etc."thunderbolt/thunderbolt-rescan.sh" = {
@@ -18,18 +18,17 @@
 
             extraRules = ''
                 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", GROUP="video", MODE="0664"
-                KERNEL=="ntsync", MODE="0666"
             '';
 
-            # packages = with pkgs; [
-            #     (writeTextFile {
-            #         name = "60-ntsync.rules";
-            #         destination = "/etc/udev/rules.d/60-ntsync.rules";
-            #         text = ''
-            #             KERNEL=="ntsync", MODE="0666"
-            #         '';
-            #     })
-            # ];
+            packages = with pkgs; [
+                (writeTextFile {
+                    name = "60-ntsync.rules";
+                    destination = "/etc/udev/rules.d/60-ntsync.rules";
+                    text = ''
+                        KERNEL=="ntsync", MODE="0666", TAG+="uaccess"
+                    '';
+                })
+            ];
         };
     };
 }
