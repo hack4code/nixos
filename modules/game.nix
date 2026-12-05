@@ -53,7 +53,7 @@ in
             enable = true;
 
             capSysNice = true;
-            enableWsi = true;
+            enableWsi = false;
 
             args = [
                 "--rt"
