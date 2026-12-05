@@ -34,12 +34,12 @@
         };
 
         home-manager = {
-            url = "github:nix-community/home-manager";
+            url = "github:nix-community/home-manager/master";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
         home-manager-stable = {
-            url = "github:nix-community/home-manager";
+            url = "github:nix-community/home-manager/release-26.11";
             inputs.nixpkgs.follows = "nixpkgs-stable";
         };
 
@@ -57,6 +57,10 @@
 
         luciole = {
             url = "github:noctalia-dev/luciole";
+        };
+
+        misans = {
+            url = "path:/home/e/source/fonts/misans";
         };
     };
 
