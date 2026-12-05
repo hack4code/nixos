@@ -240,6 +240,7 @@ in
             openssh
             pwru
             rclone
+            rustnet
             # tcptrace
             /******************
                 transmission
