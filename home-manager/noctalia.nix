@@ -138,6 +138,9 @@ in
                 };
 
                 notification = {
+                    enable_daemon = true;
+                    colorize_icons = true;
+                    follow_focused_output = true;
                     monitors = [
                         monitorSamsung
                     ];
@@ -190,7 +193,7 @@ in
 
                 widget = {
                     launcher = {
-                        glyph = "noctalia";
+                        glyph = "rocket";
                     };
 
                     workspaces = {
