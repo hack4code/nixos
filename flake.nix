@@ -44,7 +44,7 @@
         };
 
         noctalia = {
-            url = "github:noctalia-dev/noctalia/v5.6.0";
+            url = "github:noctalia-dev/noctalia/v5.7.0";
         };
 
         nixos-hardware = {
