@@ -86,8 +86,8 @@ in
         };
 
         wrappers = {
-            rustnet = {
-                source = "${pkgs.rustnet}/bin/rustnet";
+            netwatch = {
+                source = "${pkgs.netwatch}/bin/netwatch";
                 capabilities = "cap_net_raw,cap_bpf,cap_perfmon+eip";
                 owner = userName;
                 group = "wheel";
