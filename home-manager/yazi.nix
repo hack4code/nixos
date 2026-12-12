@@ -465,7 +465,7 @@ in
 
                 icon = {
                     append_exts = [
-                        { name = "nsp"; text = "󰊖"; fg = "${colorPurple}"; }
+                        { name = "nsp"; text = "󰟡 "; fg = "${colorPurple}"; }
                     ];
                 };
             };
