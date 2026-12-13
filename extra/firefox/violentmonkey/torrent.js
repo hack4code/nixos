@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name            Transmission
+// @name            Torrent
 // @namespace       Violentmonkey Scripts
 // @version         4.3
-// @description     Add a button in torrent sites to support adding torrent to Transmission directly
+// @description     Add a button in torrent sites to support adding torrent to Transmission|Rtorrent directly
 // @author          Liu Wei
 // @match           https://thepiratebay.org/*
 // @match           http://piratebay*.onion/*
@@ -137,13 +137,13 @@ function add_buttons() {
     }
     else if (RE_UINDEX.test(SITE)) {
         if (SITE.endsWith('uindex.org') || SITE.endsWith('uindex.org/')) {
-            elements = $('td.hp-td-name');
+            elements = $('div.uk-name');
         }
         else if (SITE.includes("search=")) {
-            elements = $('td.sr-col-name');
+            elements = $('div.uk-name');
         }
         else if (SITE.includes("id=")) {
-            elements = $('div.dt-download-box');
+            elements = $('div.dt-actions');
         }
     }
     else if (RE_FITGIRL.test(SITE)) {
@@ -159,11 +159,11 @@ function add_buttons() {
         var magnet = null;
         if (is_anybt) {
             e = $(this).find('div.copy-container:first');
-            magnet = e.text();
+            magnet = e.text().trim();
         }
         else {
             e = $(this).find('a[href^="magnet:"]:first');
-            magnet = e.attr("href");
+            magnet = e.attr("href").trim();
         }
         if (magnet == null || !magnet.startsWith("magnet:")) {
             return;
