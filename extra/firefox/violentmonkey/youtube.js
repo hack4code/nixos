@@ -5,7 +5,7 @@
 // @description     YouTube
 // @author          Liu Wei
 // @match           https://www.youtube.com/*
-// @icon            https://youtube.com/favicon.ico
+// @icon            https://www.youtube.com/s/desktop/a7eea984/img/favicon_144x144.png
 // @run-at          document-end
 // @inject-into     auto
 // @grant           GM_xmlhttpRequest
