@@ -5,7 +5,7 @@
 // @description    Adjust content width
 // @author         Liu Wei
 // @match          https://*.zhihu.com/*
-// @icon           https://zhihu.com/favicon.ico
+// @icon           https://static.zhihu.com/heifetz/favicon.ico
 // @require        https://code.jquery.com/jquery-4.1.0.min.js
 // @inject-into    auto
 // @grant          none
