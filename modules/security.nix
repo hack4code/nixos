@@ -1,8 +1,5 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
-let
-    userName = config.userName;
-in
 {
     security = {
         rtkit = {
@@ -86,10 +83,10 @@ in
         };
 
         wrappers = {
-            netwatch = {
-                source = "${pkgs.netwatch}/bin/netwatch";
+            rustnet = {
+                source = "${pkgs.rustnet}/bin/rustnet";
                 capabilities = "cap_net_raw,cap_bpf,cap_perfmon+eip";
-                owner = userName;
+                owner = "root";
                 group = "wheel";
                 permissions = "u+rx,g+rx";
             };

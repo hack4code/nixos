@@ -237,10 +237,11 @@ in
             iproute2
             mtr
             nmap
+            zmap
             openssh
             pwru
             rclone
-            netwatch
+            rustnet
             /******************
                 transmission
             *******************/
