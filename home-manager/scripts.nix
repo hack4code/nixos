@@ -48,6 +48,9 @@ in
                         kernel_tuna="linux-$1.tar.gz"
                         kernel_url_tuna="https://mirrors.tuna.tsinghua.edu.cn/kernel/v''${v_major}.x/$kernel_tuna"
 
+                        kernel_ustc="linux-$1.tar.gz"
+                        kernel_url_ustc="https://mirrors.ustc.edu.cn/kernel.org/linux/kernel/v''${v_major}.x/$kernel_ustc"
+
                         kernel_github="v$1.tar.gz"
                         kernel_url_github="https://github.com/torvalds/linux/archive/refs/tags/$kernel_github"
 
@@ -68,6 +71,20 @@ in
                                 panic 'no sha256 signature found'
                             fi
                             kernel_url="$kernel_url_tuna"
+                        # elif (( $(curl -L -o /dev/null --silent -Iw '%{http_code}' "$kernel_url_ustc") == 200 )); then
+                        #     echo "downloading kernel from ustc mirror"
+                        #     curl -O -L --progress-bar --parallel --retry 8 "$kernel_url_ustc"
+                        #     if ! [[ -f $kernel_ustc ]]; then
+                        #         panic "$kernel_ustc not exist"
+                        #     fi
+
+                        #     tar xzf "$kernel_ustc" && rm -f "$kernel_ustc"
+
+                        #     kernel_hash=$(curl -L --silent "https://cdn.kernel.org/pub/linux/kernel/v''${v_major}.x/sha256sums.asc" | rg "linux-$1.tar.gz" | cut -d ' ' -f 1 | tr -d '\s\n')
+                        #     if [[ -z "$kernel_hash" ]]; then
+                        #         panic 'no sha256 signature found'
+                        #     fi
+                        #     kernel_url="$kernel_url_ustc"
                         elif (( $(curl -L -o /dev/null --silent -Iw '%{http_code}' "$kernel_url_github") == 200 )); then
                             echo "downloading kernel from github"
                             curl -O -L --progress-bar --parallel --retry 8 --proxy ${socks5Proxy} "$kernel_url_github"
