@@ -3,6 +3,7 @@
 let
     userName = config.userName;
     vpsName = config.vpsName;
+    vpsIpAddr = config.wgServerIp4Address;
 in
 {
     home-manager.users.${userName} = {
@@ -13,7 +14,7 @@ in
             settings = {
                 "${vpsName}" = {
                     host = vpsName;
-                    hostname = "10.0.0.1";
+                    hostname = vpsIpAddr;
                     port = 22;
                     user = "root";
                     addressFamily = "inet";
