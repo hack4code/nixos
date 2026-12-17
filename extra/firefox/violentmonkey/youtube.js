@@ -97,11 +97,11 @@ const SITE = window.location.href;
         const $node = $("#title h1");
         if ($node.length) {
             $node.css({
-                "font-family": "WenYuan Rounded SC",
+                "font-family": "Roboto, WenYuan Rounded SC",
                 "font-size": "18px",
                 "font-weight": "600",
                 "text-align": "center",
-                "margin": "24px 0 32px 0"
+                "margin": "12px 0 32px 0"
             });
             return true;
         }
