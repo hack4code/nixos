@@ -1,11 +1,12 @@
 // ==UserScript==
 // @name           知乎
 // @namespace      Violentmonkey Scripts
-// @version        1.2
+// @version        1.3
 // @description    Adjust content width
 // @author         Liu Wei
 // @match          https://*.zhihu.com/*
-// @icon           https://static.zhihu.com/heifetz/favicon.ico
+// @icon           https://static.zhihu.com/heifetz/assets/apple-touch-icon-152.81060cab.png
+// @require        https://cdn.jsdelivr.net/npm/@violentmonkey/dom@2
 // @require        https://code.jquery.com/jquery-4.1.0.min.js
 // @inject-into    auto
 // @grant          none
@@ -20,39 +21,58 @@ const $ = window.jQuery;
 const SITE = window.location.href;
 
 (function() {
-    if (SITE.endsWith("zhihu.com/")) {
-        /* advertise */
-        $('.Topstory').children().not('.Topstory-container').hide();
-        /* sidebar */
-        $('.Topstory-container:first').children(':nth-child(2)').hide();
-        /* screen width */
-        $('.Topstory-container').css("width", "800px");
-        $('.Topstory-mainColumn:first').css("width", "800px");
-        /* header */
-        $('header.AppHeader').css("visibility", "hidden");
-        /* write area */
-        $('div.WriteArea').hide();
+    if (SITE.endsWith("zhihu.com/") || SITE.endsWith("zhihu.com")) {
+        $('header').hide();
+        $('nav').hide();
+        $('.Topstory-container').children().not('.Topstory-mainColumn').hide();
+
+        $('.Topstory-mainColumnCard').css({
+            "width": "730px",
+            "padding-left": "50px"
+        });
     }
     else if (SITE.includes("question/")) {
-        /* header */
-        $('.AppHeader').hide();
-        /* sidebar */
-        $('div.Question-main').children(':nth-child(2)').hide();
-        /* screen width */
-        $('div.Question-main').children(':nth-child(1)').css("width", "900px");
-        $('div.Question-mainColumn').css("width", "900px");
-        /* header */
-        $('header.Sticky').css("visibility", "hidden");
-    }
-    else if (SITE.includes("/p/")) {
-        $('.Post-Row-Content-right').hide();
-        $('.Post-SideActions').hide();
-        $('.ColumnPageHeader-Wrapper').css("visibility", "hidden");
-        $('.Post-Row-Content-left').css("width", "900px");
-    }
+        $('header').hide();
+        $('aside').hide();
 
-    /* UP Button */
-    $('.CornerButtons').hide();
+        $('.QuestionPage').css({
+            "width": "1110px",
+            "padding-left": "150px"
+        });
+        $('html').attr("style", "--container-main-column-width:880px");
+    };
+
+    VM.observe(document.body, () => {
+        if (SITE.endsWith("zhihu.com/") || SITE.endsWith("zhihu.com")) {
+            $('.Topstory-mainColumn').children().not('.Topstory-mainColumnCard').hide();
+
+            $('.TopstoryItem-isRecommend').css("padding-bottom", "30px");
+            $('.ContentItem-title').css({
+                "font-family": "vivo Sans SC VF",
+                "font-size": "18px",
+                "margin-bottom": "6px"
+            });
+            $('.Post-RichTextContainer').css({
+                "font-family": "MiSans",
+                "font-size": "15px"
+            });
+        }
+        else if (SITE.includes("question/")) {
+            $('.Question-sideColumn').hide();
+        };
+
+        $('.RichContent-inner').css({
+            "font-family": "MiSans",
+            "font-size": "16px"
+        });
+        $('.CommentContent').css({
+            "font-size": "12px",
+            "font-weight": "400"
+        });
+
+        $('.CornerButtons').hide();
+        $('.pc-article-answer-text-chain').hide();
+    });
 })();
 
 
