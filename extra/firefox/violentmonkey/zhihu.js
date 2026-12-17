@@ -21,36 +21,21 @@ const SITE = window.location.href;
 
 (function() {
     if (SITE.endsWith("zhihu.com/")) {
-        /* advertise */
-        $('.Topstory').children().not('.Topstory-container').hide();
-        /* sidebar */
-        $('.Topstory-container:first').children(':nth-child(2)').hide();
-        /* screen width */
-        $('.Topstory-container').css("width", "800px");
-        $('.Topstory-mainColumn:first').css("width", "800px");
-        /* header */
-        $('header.AppHeader').css("visibility", "hidden");
-        /* write area */
-        $('div.WriteArea').hide();
+        $('header').hide();
+        $('nav').hide();
+        $('.WriteArea').hide();
+        $('.Topstory-container').children().not('.Topstory-mainColumn').hide();
+
+        $('.Topstory-mainColumnCard').css("width", "800px");
+        $('.Topstory-mainColumnCard').css("padding-left", "20px");
     }
     else if (SITE.includes("question/")) {
-        /* header */
-        $('.AppHeader').hide();
-        /* sidebar */
-        $('div.Question-main').children(':nth-child(2)').hide();
-        /* screen width */
-        $('div.Question-main').children(':nth-child(1)').css("width", "900px");
-        $('div.Question-mainColumn').css("width", "900px");
-        /* header */
-        $('header.Sticky').css("visibility", "hidden");
-    }
-    else if (SITE.includes("/p/")) {
-        $('.Post-Row-Content-right').hide();
-        $('.Post-SideActions').hide();
-        $('.ColumnPageHeader-Wrapper').css("visibility", "hidden");
-        $('.Post-Row-Content-left').css("width", "900px");
-    }
+        $('header').hide();
+        $('aside').hide();
 
+        $('html').attr("style", "--container-main-column-width:900px");
+        $('.QuestionPage').css("padding-left", "150px");
+    }
     /* UP Button */
     $('.CornerButtons').hide();
 })();
