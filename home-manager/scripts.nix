@@ -48,8 +48,8 @@ in
                         kernel_tuna="linux-$1.tar.gz"
                         kernel_url_tuna="https://mirrors.tuna.tsinghua.edu.cn/kernel/v''${v_major}.x/$kernel_tuna"
 
-                        kernel_ustc="linux-$1.tar.gz"
-                        kernel_url_ustc="https://mirrors.ustc.edu.cn/kernel.org/linux/kernel/v''${v_major}.x/$kernel_ustc"
+                        # kernel_ustc="linux-$1.tar.gz"
+                        # kernel_url_ustc="https://mirrors.ustc.edu.cn/kernel.org/linux/kernel/v''${v_major}.x/$kernel_ustc"
 
                         kernel_github="v$1.tar.gz"
                         kernel_url_github="https://github.com/torvalds/linux/archive/refs/tags/$kernel_github"
