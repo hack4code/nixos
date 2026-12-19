@@ -72,6 +72,7 @@ in
         ./home-manager/htop.nix
         ./home-manager/kitty.nix
         ./home-manager/lazygit.nix
+        ./home-manager/luciole.nix
         ./home-manager/man.nix
         ./home-manager/mpd.nix
         ./home-manager/mpv.nix

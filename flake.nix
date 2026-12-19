@@ -56,7 +56,7 @@
         };
 
         luciole = {
-            url = "github:noctalia-dev/luciole";
+            url = "github:noctalia-dev/luciole/v1.2.0";
         };
 
         misans = {
