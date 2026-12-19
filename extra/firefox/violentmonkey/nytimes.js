@@ -33,9 +33,7 @@ const $ = window.jQuery;
 
     function set_header() {
         $('header.title-bar').hide();
-        $('header h1').css({
-            "text-align": "center"
-        });
+        $('header h1').css("text-align", "center");
         $('.byline-row').hide();
         $('.setting-bar').hide();
     }
@@ -50,9 +48,7 @@ const $ = window.jQuery;
 
 
     function set_figcaption() {
-        $('figcaption').css({
-            "text-align": "center"
-        });
+        $('figcaption').css("text-align", "center");
         $('figcaption cite').hide();
     }
 
