@@ -157,15 +157,22 @@ function add_buttons() {
     elements.each(function (ind) {
         var e = null;
         var magnet = null;
+
         if (is_anybt) {
             e = $(this).find('div.copy-container:first');
-            magnet = e.text().trim();
+            magnet = e.text();
         }
         else {
             e = $(this).find('a[href^="magnet:"]:first');
-            magnet = e.attr("href").trim();
+            magnet = e.attr("href");
         }
-        if (magnet == null || !magnet.startsWith("magnet:")) {
+
+        if (magnet == null) {
+            return;
+        }
+
+        magnet = magnet.trim();
+        if (!magnet.startsWith("magnet:")) {
             return;
         }
 
