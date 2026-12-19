@@ -17,45 +17,43 @@
 
 const $ = window.jQuery;
 
+
+function select_dual_language() {
+    const a = $('ul.dual-btn').children('li:nth-child(2)').children('a:nth-child(1)');
+    if (a.attr("class") == "active") {
+        return;
+    }
+    const url = a.attr("href");
+    if (url == null) {
+        return;
+    }
+    window.open(url, "_self");
+}
+
+
+function set_header() {
+    $('header.title-bar').hide();
+    $('header h1').css("text-align", "center");
+    $('.byline-row').hide();
+    $('.setting-bar').hide();
+}
+
+
+function set_article() {
+    $('div.article-paragraph').css({
+        "font-family": "Roboto Flex, vivo Sans",
+        "font-size": "16px"
+    });
+}
+
+
+function set_figcaption() {
+    $('figcaption').css("text-align", "center");
+    $('figcaption cite').hide();
+}
+
+
 (function() {
-    function select_dual_language() {
-        const a = $('ul.dual-btn').children('li:nth-child(2)').children('a:nth-child(1)');
-        if (a.attr("class") == "active") {
-            return;
-        }
-        const url = a.attr("href");
-        if (url == null) {
-            return;
-        }
-        window.open(url, "_self");
-    }
-
-
-    function set_header() {
-        $('header.title-bar').hide();
-        $('header h1').css({
-            "text-align": "center"
-        });
-        $('.byline-row').hide();
-        $('.setting-bar').hide();
-    }
-
-
-    function set_article() {
-        $('div.article-paragraph').css({
-            "font-family": "Roboto Flex, vivo Sans",
-            "font-size": "16px"
-        });
-    }
-
-
-    function set_figcaption() {
-        $('figcaption').css({
-            "text-align": "center"
-        });
-        $('figcaption cite').hide();
-    }
-
     select_dual_language();
     set_article();
     set_header();
