@@ -18,115 +18,78 @@
 
 
 const $ = window.jQuery;
-const SITE = window.location.href;
 
 
 (function() {
-    function hide_logobox() {
-        console.log("hide_logobox");
-        $node = $('.logo_sosobox');
-        if ($node.length) {
+    $node = $('#ads');
+    if ($node.length) {
+        $node.hide();
+    }
+
+    $node = $('#ads + div');
+    $node.find('a').each(function () {
+        const txt = $(this).text();
+        if (txt.includes("NVIDIA")) {
             $node.hide();
-            return true;
-        }
-        return false;
-    }
-
-    function hide_ads() {
-        console.log("hide_ads");
-        $node = $('#ads');
-        if ($node.length) {
-            $node.hide();
-        }
-        else {
-            return false;
-        }
-
-        $node = $('#ads + div');
-        $node.find('a').each(function () {
-            const txt = $(this).text();
-            if (txt.includes("NVIDIA")) {
-                $node.hide();
-                const $next = $node.next();
-                $next.find('a').each(function () {
-                    const txt = $(this).text();
-                    if (txt.includes("NVIDIA")) {
-                        $next.hide();
-                    };
-                });
-                return true;
-            };
-        });
-        return true;
-    }
-
-    function hide_header() {
-        console.log("hide_header");
-        $node = $('.nav-secondary-wrap');
-        if ($node.length) {
-            $node.hide();
-            return true;
-        }
-        return false;
-    }
-
-    function hide_headbox() {
-        console.log("hide_headbox");
-        $node = $('.headWraningBox');
-        if ($node.length) {
-            $node.css("visibility", "hidden");
-            return true;
-        }
-        return false;
-    }
-
-    function set_font() {
-        $node = $('.p_mainnew,.ct_tittle');
-        if ($node.length) {
-            $node.css({
-                "font-family": "MiSans",
-                "font-style": "normal"
+            const $next = $node.next();
+            $next.find('a').each(function () {
+                const txt = $(this).text();
+                if (txt.includes("NVIDIA")) {
+                    $next.hide();
+                };
             });
-            return true;
-        }
-        return false;
+        };
+    });
+
+    $node = $('.logo_sosobox');
+    if ($node.length) {
+        $node.hide();
     }
 
-    if (!hide_logobox()) {
-        VM.observe(document.body, () => {
-            if (hide_logobox())
-                return true;
+    $node = $('.headWraningBox');
+    if ($node.length) {
+        $node.css("visibility", "hidden");
+    }
+
+    $node = $('.nav-secondary-wrap');
+    if ($node.length) {
+        $node.hide();
+    }
+
+    $node = $('#right');
+    if ($node.length) {
+        $node.hide();
+    }
+
+    $('#footer').children().not('.famous').hide();
+
+    $node = $('.p_mainnew,.ct_tittle');
+    if ($node.length) {
+        $node.css({
+            "font-family": "MiSans",
+            "font-style": "normal"
         });
     }
 
-    if (!hide_ads()) {
-        VM.observe(document.body, () => {
-            if (hide_ads())
-                return true;
-        });
+    $node = $('.p_mainnew');
+    if ($node.length) {
+        $node.css("font-size", "14px");
     }
 
-    if (!hide_header()) {
-        VM.observe(document.body, () => {
-            if (hide_header())
-                return true;
+    $node = $('#main');
+    if ($node.length) {
+        console.log("main: 1000px");
+        $node.css({
+            "min-width": "800px",
+            "width": "1000px"
         });
-    }
+    };
 
-    if (!hide_headbox()) {
-        VM.observe(document.body, () => {
-            if (hide_headbox())
-                return true;
-        });
+    $node = $('#center');
+    if ($node.length) {
+        console.log("center: 970px");
+        $node.css("width", "970px");
     }
-
-    if (!set_font()) {
-        VM.observe(document.body, () => {
-            if (set_font())
-                return true;
-        });
-    }
-
 })();
 
 
