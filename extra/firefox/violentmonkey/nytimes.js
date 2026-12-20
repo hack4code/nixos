@@ -39,11 +39,12 @@ function set_header() {
 }
 
 
-function set_article() {
-    $('div.article-paragraph').css({
-        "font-family": "Roboto Flex, vivo Sans",
+function set_article_style() {
+    $('.article-paragraph').css({
+        "font-family": "Roboto, vivo Sans",
         "font-size": "16px"
     });
+    $('.row').css("font-weight", "500");
 }
 
 
@@ -55,7 +56,7 @@ function set_figcaption() {
 
 (function() {
     select_dual_language();
-    set_article();
+    set_article_style();
     set_header();
     set_figcaption();
 })();
