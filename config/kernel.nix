@@ -8,9 +8,9 @@
     };
 
     config = {
-        kernelVersion = "7.3.10";
-        kernelHash = "5e05ec3af3c12b80654a8ddc75bb871a52381b9cb39f967288eb836f0b03d860";
-        kernelUrl = "https://mirrors.tuna.tsinghua.edu.cn/kernel/v7.x/linux-7.3.10.tar.gz";
+        kernelVersion = "7.4";
+        kernelHash = "df84946a4ed73cf1a180ba0e277663cf6876ad670d8edc6d82998c9ac1706cbe";
+        kernelUrl = "https://mirrors.tuna.tsinghua.edu.cn/kernel/v7.x/linux-7.4.tar.gz";
     };
 }
 
