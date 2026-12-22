@@ -42,7 +42,7 @@ function set_header() {
 function set_article_style() {
     $('.article-paragraph').css({
         "font-family": "Roboto, vivo Sans",
-        "font-size": "16px"
+        "font-size": "17px"
     });
     $('.row').css("font-weight", "500");
 }
