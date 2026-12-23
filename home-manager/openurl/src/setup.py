@@ -6,12 +6,13 @@ from setuptools import setup, find_packages
 
 setup(
     name='openurl',
-    version='1.0',
+    version='1.1.0',
     description='open url from kitty',
     packages=find_packages(),
     scripts=["open_url_from_kitty.py"],
     install_requires=[
         'httpx',
+        'i3ipc'
     ]
 )
 
