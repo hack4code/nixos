@@ -2,64 +2,34 @@
 
 
 import sys
-import shlex
-import subprocess
 
+import i3ipc
 import httpx
 
 
-def is_image(url: str) -> bool:
-    exts = [ '.svg', '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp' ]
-    for ext in exts:
-        if url.endswith(ext):
-            return True
-
-    try:
-        headers = httpx.head(url).headers
-    except Exception:
-        return False
-
-    try:
-        if 'image' in headers['content-type'].lower():
-            return True
-    except KeyError:
-        return False
-
-    return False
+I3 = i3ipc.Connection()
 
 
-def open_url_with_firefox(url: str) -> None:
-    command = (
-        'firefox '
-        '--new-tab '
-        f"'{url}'"
-    )
-    subprocess.Popen(
-        shlex.split(command),
-        stdin=None,
-        stdout=None,
-        stderr=None,
-        close_fds=True
-    )
-
-
-def open_url_with_swayimg(url: str) -> None:
-    command = (
-        'swayimg '
-        f'"exec://curl -s -o - \'{url}\'"'
-    )
-    subprocess.Popen(
-        shlex.split(command),
-        stdin=None,
-        stdout=None,
-        stderr=None,
-        close_fds=True
+def current_workspace() -> str | None:
+    workspaces = I3.get_workspaces()
+    return next(
+        (workspace.name for workspace in workspaces if workspace.focused),
+        None
     )
 
 
 if __name__ == "__main__":
-    url = sys.argv[1].strip(' \n\r').lower()
-    if is_image(url):
-        open_url_with_swayimg(url)
-    else:
-        open_url_with_firefox(url)
+    url = sys.argv[1].strip(' \n\r')
+    if (workspace := current_workspace()) is None:
+        sys.exit(-1)
+    data = {
+        "workspace": workspace,
+        "url": url
+    };
+    httpx.post(
+        "http://127.0.0.1:8080/url/open",
+        json=data
+    )
+
+
+# vim: ts=4 sw=4 sts=4 ft=python et:

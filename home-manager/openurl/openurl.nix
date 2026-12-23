@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
     pname = "openurl";
-    version = "1.0.0";
+    version = "1.1.0";
     src = ./src/.;
     pyproject = true;
     dontCheckRuntimeDeps = true;
@@ -13,6 +13,7 @@ pkgs.python3Packages.buildPythonApplication {
 
     propagatedBuildInputs = with pkgs.python3Packages; [
         httpx
+        i3ipc
     ];
 }
 
