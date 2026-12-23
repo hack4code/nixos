@@ -13,6 +13,7 @@ from fastapi import (
     BackgroundTasks
 )
 from fastapi.responses import JSONResponse
+import httpx
 
 from .mpc import reload_mpd
 from .notify import send_notify
@@ -42,6 +43,7 @@ from .sway import (
     set_container_fullscreen,
     set_container_disable_fullscreen,
     set_container_toggle_fullscreen,
+    open_image_with_swayimg,
     resume_ncmpcpp,
     resume_system,
     idle_system,
@@ -57,6 +59,7 @@ from .mpv import (
     setup_for_mpv_play,
     setup_for_mpv_pause,
 )
+from .firefox import open_url_remote
 from .logger import add_systemd_handler
 
 
@@ -93,6 +96,11 @@ class RTorrent(BaseModel):
 
 class Fullscreen(BaseModel):
     app_id: str
+
+
+class Url(BaseModel):
+    workspace: str
+    url: str
 
 
 app = FastAPI(title="rpcd", description="rpc daemon")
@@ -362,6 +370,36 @@ def mpd_reload(tasks: BackgroundTasks):
 
     tasks.add_task(reload)
     return {"status": "success"}
+
+
+@app.post("/url/open")
+def open_url(resource: Url):
+    def is_image(url: str) -> bool:
+        path = url.lower()
+        exts = [ '.svg', '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp' ]
+        for ext in exts:
+            if path.endswith(ext):
+                return True
+
+        try:
+            headers = httpx.head(url).headers
+        except Exception:
+            return False
+
+        try:
+            if 'image' in headers['content-type'].lower():
+                return True
+        except KeyError:
+            return False
+
+        return False
+
+    url = resource.url
+    workspace = resource.workspace
+    if is_image(url):
+        open_image_with_swayimg(workspace, url)
+    else:
+        open_url_remote(url)
 
 
 @app.post("/system/fullscreen/toggle")

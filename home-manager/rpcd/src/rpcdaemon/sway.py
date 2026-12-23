@@ -8,6 +8,7 @@ import inspect
 import subprocess
 from pathlib import Path
 from typing import Literal
+import logging
 
 import i3ipc
 from i3ipc import Con
@@ -29,6 +30,7 @@ __all__ = [
     "set_ncmpcpp_for_mpv",
     "set_ncmpcpp_toggle_fullscreen",
     "set_container_toggle_fullscreen",
+    "open_image_with_swayimg",
     "move_container_to_workspace",
     "init_workspaces",
     "resume_ncmpcpp",
@@ -41,6 +43,8 @@ __all__ = [
     "move_mpv_to_workspace"
 ]
 
+
+logger = logging.getLogger("app")
 
 Monitor = Literal["thinkpad", "samsung"]
 MonitorState = Literal["on", "off"]
@@ -275,11 +279,12 @@ def find_container_fullscreen(workspace: Con) -> Con | None:
 def find_container_after_start(name: str,
                                workspace: Con | str | None = None,
                                *,
+                               floating: bool = False,
                                wait: int = 600) -> Con | None:
+    func = find_floating_container_by_app_id if floating else find_container_by_app_id
     for _ in range(wait):
         time.sleep(0.2)
-        if (container :=
-                find_container_by_app_id(name, workspace)) is not None:
+        if (container := func(name, workspace)) is not None:
             return container
 
 
@@ -631,6 +636,29 @@ def resume_ncmpcpp() -> bool:
         return False
 
 
+def open_image_with_swayimg(workspace: str, url: str) -> None:
+    logger.info(f"swayimg: {url}")
+    appid = f"swayimg{workspace}"
+    command = (
+        'swayimg '
+        '--viewer '
+        f'--appid={appid} '
+        f'"exec://curl -s -o - \'{url}\'"'
+    )
+    subprocess.Popen(
+        shlex.split(command),
+        stdin=None,
+        stdout=None,
+        stderr=None,
+        close_fds=True
+    )
+    if (container := find_container_after_start(appid, None, floating=True)) is None:
+        logger.error(f"swayimg: error[{command}]")
+        return
+    move_container_to_workspace(container, workspace, focus=False)
+    container.command("move position center")
+
+
 def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
     try:
         I3.command(f"output '{monitor_full_name[monitor]}' power {state}")
@@ -639,8 +667,6 @@ def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
 
 
 def resume_system() -> None:
-    # set_monitor_power("thinkpad", "on")
-    # set_monitor_power("samsung", "on")
     workspace_focus = find_workspace_focused() or "1"
     restart_container_linode()
     resume_ncmpcpp()
