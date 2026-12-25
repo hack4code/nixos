@@ -20,26 +20,35 @@
 const $ = window.jQuery;
 const SITE = window.location.href;
 
+
 (function() {
+    $('header').hide();
+
     if (SITE.endsWith("zhihu.com/") || SITE.endsWith("zhihu.com")) {
-        $('header').hide();
         $('nav').hide();
         $('.Topstory-container').children().not('.Topstory-mainColumn').hide();
 
         $('.Topstory-mainColumnCard').css({
-            "width": "730px",
-            "padding-left": "50px"
+            "width": "740px",
+            "padding-left": "100px"
         });
     }
-    else if (SITE.includes("question/")) {
-        $('header').hide();
+    else if (SITE.includes("/question/")) {
         $('aside').hide();
 
         $('.QuestionPage').css({
-            "width": "1110px",
+            "width": "950px",
             "padding-left": "150px"
         });
-        $('html').attr("style", "--container-main-column-width:880px");
+        $('html').attr("style", "--container-main-column-width:720px");
+    }
+    else if (SITE.includes("/p/")) {
+        $('aside').hide();
+        $('div[data-tshape-right-sidebar="true"]').hide();
+        $('.Question-sideColumn').hide();
+
+        $('.App-main').css("padding-left", "160px");
+        $('.Post-RichTextContainer').css("font-family", "vivo Sans");
     };
 
     VM.observe(document.body, () => {
@@ -49,29 +58,34 @@ const SITE = window.location.href;
             $('.TopstoryItem-isRecommend').css("padding-bottom", "30px");
             $('.ContentItem-title').css({
                 "font-family": "vivo Sans SC VF",
-                "font-size": "18px",
                 "margin-bottom": "6px"
             });
             $('.Post-RichTextContainer').css({
                 "font-family": "MiSans",
-                "font-size": "15px"
+            });
+            $('.RichContent-inner').css({
+                "font-family": "MiSans",
             });
         }
-        else if (SITE.includes("question/")) {
+        else if (SITE.includes("/question/")) {
             $('.Question-sideColumn').hide();
+            $('.RichContent-inner').css({
+                "font-family": "vivo Sans",
+            });
+            $('div[role="list"]').children().not(".List-item").hide();
+        }
+        else if (SITE.includes("/p/")) {
+            $('.RichContent-inner').css({
+                "font-family": "vivo Sans",
+            });
         };
 
-        $('.RichContent-inner').css({
-            "font-family": "MiSans",
-            "font-size": "16px"
-        });
         $('.CommentContent').css({
             "font-size": "12px",
             "font-weight": "400"
         });
 
         $('.CornerButtons').hide();
-        $('.pc-article-answer-text-chain').hide();
     });
 })();
 
