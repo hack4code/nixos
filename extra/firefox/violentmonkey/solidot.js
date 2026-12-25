@@ -78,17 +78,15 @@ const $ = window.jQuery;
 
     $node = $('#main');
     if ($node.length) {
-        console.log("main: 1000px");
         $node.css({
-            "min-width": "800px",
-            "width": "1000px"
+            "min-width": "700px",
+            "width": "730px"
         });
     };
 
     $node = $('#center');
     if ($node.length) {
-        console.log("center: 970px");
-        $node.css("width", "970px");
+        $node.css("width", "700px");
     }
 })();
 
