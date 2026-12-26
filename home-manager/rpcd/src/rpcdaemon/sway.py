@@ -211,9 +211,12 @@ def focus_workspace(workspace: int | str | Con) -> None:
             I3.command(f"workspace {workspace.name}")
 
 
-def find_workspace_focused() -> Con | None:
-    if (container := I3.get_tree().find_focused()) is not None:
-        return container.workspace()
+def current_focused_workspace() -> Con | None:
+    workspaces = I3.get_workspaces()
+    return next(
+        (workspace for workspace in workspaces if workspace.focused),
+        None
+    )
 
 
 def find_workspace_by_name(name: str) -> Con | None:
@@ -667,7 +670,7 @@ def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
 
 
 def resume_system() -> None:
-    workspace_focus = find_workspace_focused() or "1"
+    workspace_focus = current_focused_workspace() or "1"
     restart_container_linode()
     resume_ncmpcpp()
     focus_workspace(workspace_focus)
@@ -696,7 +699,7 @@ def move_mpv_to_workspace(focus: bool = True) -> None:
 
 
 def launch_floating_kitty() -> None:
-    if (workspace_focus := find_workspace_focused()) is None:
+    if (workspace_focus := current_focused_workspace()) is None:
         raise SwayIpcError("focused workspace not exists")
     if (find_floating_container_by_app_id("floatkitty",
                                           workspace_focus)) is not None:
@@ -705,7 +708,7 @@ def launch_floating_kitty() -> None:
 
 
 def toggle_btop() -> None:
-    workspace_focus = find_workspace_focused()
+    workspace_focus = current_focused_workspace()
     if (container_btop := find_container_by_app_id("btop", "11")) is None:
         I3.command(f"workspace 11;{command_btop}")
     else:

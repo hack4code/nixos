@@ -1,8 +1,8 @@
 { pkgs ? import <nixpkgs> {}, ... }:
 
 pkgs.python3Packages.buildPythonApplication {
-    pname = "rpcd";
-    version = "1.0.0";
+    pname = "rpcdaemon";
+    version = "1.2.0";
     src = ./src/.;
     pyproject = true;
     dontCheckRuntimeDeps = true;
