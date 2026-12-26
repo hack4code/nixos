@@ -6,7 +6,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='rpcdaemon',
-    version='1.0',
+    version='1.2.0',
     description='rpc daemon',
     packages=find_packages(),
     scripts=["rpcd"],
