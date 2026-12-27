@@ -174,20 +174,14 @@ function adjust_sub_position() {
 
 
 (function() {
-    if (!hide_head_container()) {
-        VM.observe(document.body, () => {
-            if (hide_head_container())
-                return true;
-        });
-    }
+    VM.observe(document.body, () => {
+        return hide_head_container();
+    });
 
     if (SITE.includes('/@') || SITE.includes('results?search') || SITE.includes('playlist?')) {
-        if (!hide_guide_renderer()) {
-            VM.observe(document.body, () => {
-                if (hide_guide_renderer())
-                    return true;
-            });
-        }
+        VM.observe(document.body, () => {
+            return hide_guide_renderer();
+        });
     }
 
     if (SITE.includes('watch?')) {
@@ -207,19 +201,13 @@ function adjust_sub_position() {
             download_youtube_video();
         });
 
-        if (!hide_badge()) {
-            VM.observe(document.body, () => {
-                if (hide_badge())
-                    return true
-            });
-        }
+        VM.observe(document.body, () => {
+            return hide_badge();
+        });
 
-        if (!adjust_css()) {
-            VM.observe(document.body, () => {
-                if (adjust_css())
-                    return true;
-            });
-        }
+        VM.observe(document.body, () => {
+            return adjust_css();
+        });
     }
 })();
 
