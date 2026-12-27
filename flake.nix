@@ -72,8 +72,10 @@
                 config = {
                     allowUnfree = true;
                 };
-                hostPlatform = {
-                    system = "x86_64-linux";
+                stdenv = {
+                    hostPlatform = {
+                        system = "x86_64-linux";
+                    };
                 };
             };
 
@@ -81,8 +83,10 @@
                 config = {
                     allowUnfree = true;
                 };
-                hostPlatform = {
-                    system = "x86_64-linux";
+                stdenv = {
+                    hostPlatform = {
+                        system = "x86_64-linux";
+                    };
                 };
             };
 
