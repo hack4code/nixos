@@ -31,34 +31,19 @@ function select_dual_language() {
 }
 
 
-function set_header() {
-    $('header.title-bar').hide();
-    $('header h1').css("text-align", "center");
-    $('.byline-row').hide();
-    $('.setting-bar').hide();
-}
-
-
-function set_article_style() {
+(function() {
+    select_dual_language();
     $('.article-paragraph').css({
         "font-family": "Roboto, vivo Sans",
         "font-size": "17px"
     });
     $('.row').css("font-weight", "500");
-}
-
-
-function set_figcaption() {
+    $('header.title-bar').hide();
+    $('header h1').css("text-align", "center");
+    $('.byline-row').hide();
+    $('.setting-bar').hide();
     $('figcaption').css("text-align", "center");
     $('figcaption cite').hide();
-}
-
-
-(function() {
-    select_dual_language();
-    set_article_style();
-    set_header();
-    set_figcaption();
 })();
 
 
