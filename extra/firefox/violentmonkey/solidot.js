@@ -21,10 +21,7 @@ const $ = window.jQuery;
 
 
 (function() {
-    $node = $('#ads');
-    if ($node.length) {
-        $node.hide();
-    }
+    $('#ads').hide();
 
     $node = $('#ads + div');
     $node.find('a').each(function () {
@@ -41,53 +38,25 @@ const $ = window.jQuery;
         };
     });
 
-    $node = $('.logo_sosobox');
-    if ($node.length) {
-        $node.hide();
-    }
-
-    $node = $('.headWraningBox');
-    if ($node.length) {
-        $node.css("visibility", "hidden");
-    }
-
-    $node = $('.nav-secondary-wrap');
-    if ($node.length) {
-        $node.hide();
-    }
-
-    $node = $('#right');
-    if ($node.length) {
-        $node.hide();
-    }
-
+    $('.logo_sosobox').hide();
+    $('.headWraningBox').css("visibility", "hidden");
+    $('.nav-secondary-wrap').hide();
+    $('#right').hide();
     $('#footer').children().not('.famous').hide();
 
-    $node = $('.p_mainnew,.ct_tittle');
-    if ($node.length) {
-        $node.css({
-            "font-family": "MiSans",
-            "font-style": "normal"
-        });
-    }
+    $('.p_mainnew,.ct_tittle').css({
+        "font-family": "MiSans",
+        "font-style": "normal"
+    });
 
-    $node = $('.p_mainnew');
-    if ($node.length) {
-        $node.css("font-size", "14px");
-    }
+    $('.p_mainnew').css("font-size", "14px");
 
-    $node = $('#main');
-    if ($node.length) {
-        $node.css({
-            "min-width": "700px",
-            "width": "730px"
-        });
-    };
+    $('#main').css({
+        "min-width": "700px",
+        "width": "730px"
+    });
 
-    $node = $('#center');
-    if ($node.length) {
-        $node.css("width", "700px");
-    }
+    $('#center').css("width", "700px");
 })();
 
 
