@@ -44,6 +44,7 @@
     position: relative !important;
     display: list-item !important;
     border-bottom: 1px solid #6272a4 !important;
+    height: auto !important;
 }
 
 
