@@ -8,6 +8,9 @@ in
         programs.lazygit = {
             enable = true;
 
+            shellWrapperName = "lg";
+            enableZshIntegration = true;
+
             settings = {
                 gui = {
                     theme = {
@@ -20,14 +23,31 @@ in
                         ];
                         selectedLineBgColor = [
                             "black"
+                            "bold"
                         ];
                         defaultFgColor = [
                             "default"
+                        ];
+                        optionsTextColor = [
+                            "blue"
                         ];
                     };
                     mouseEvents = false;
                     language = "en";
                     border = "rounded";
+                    tabWidth = 4;
+                    wrapLinesInDiffView = true;
+                    colorScheme = "dark";
+                    showCommandLog = false;
+                    nerdFontsVersion = "3";
+                    showFileIcons = true;
+                    timeFormat = "2006-01-02";
+                    shortTimeFormat = "15:04";
+                };
+
+                update = {
+                    method = "never";
+                    days = 36500;
                 };
             };
         };
