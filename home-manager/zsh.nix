@@ -80,7 +80,6 @@ in
                 gs = "git status";
                 gwe = "git switch e";
                 gwm = "git switch main";
-                lg = "lazygit";
                 /* kitty */
                 icat = "kitten icat";
                 /* systemd */
