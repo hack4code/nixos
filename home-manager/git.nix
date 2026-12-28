@@ -30,6 +30,10 @@ in
                     defaultBranch = "main";
                 };
 
+                log = {
+                    date = "iso-local";
+                };
+
                 pull = {
                     rebase = true;
                 };
