@@ -1,4 +1,4 @@
-{ config, pkgs, nixOSVersion, ... }:
+{ config, pkgs, ... }:
 
 let
     userName = config.userName;
@@ -50,7 +50,7 @@ in
                 bitwarden-cli
                 linode-cli
                 (
-                    callPackage ./rpcd/rpcd.nix { inherit pkgs; inherit nixOSVersion; }
+                    callPackage ./rpcd/rpcd.nix { inherit pkgs; }
                 )
                 (
                     callPackage ./openurl/openurl.nix { inherit pkgs; }
