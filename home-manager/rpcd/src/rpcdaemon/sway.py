@@ -656,10 +656,9 @@ def open_image_with_swayimg(workspace: str, url: str) -> None:
         close_fds=True
     )
     if (container := find_container_after_start(appid, None, floating=True)) is None:
-        logger.error(f"swayimg: error[{command}]")
+        logger.error(f"swayimg[error]: {command}")
         return
     move_container_to_workspace(container, workspace, focus=False)
-    container.command("move position center")
 
 
 def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
