@@ -68,7 +68,7 @@ in
                 cursor_trail = 1;
                 focus_follows_mouse = "no";
                 close_on_child_death = "yes";
-                open_url_with = "open_url_from_kitty.sh";
+                open_url_with = "open_url_from_kitty.py";
                 custom_shaders = "cursor-trail-blaze";
                 allow_remote_control = "socket";
                 listen_on = "unix:@kitty";
