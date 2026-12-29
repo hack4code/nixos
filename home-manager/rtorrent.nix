@@ -70,9 +70,9 @@ in
                 method.insert = d.data_path, simple, "if=(d.is_multi_file), (cat, (d.directory), /), (cat, (d.directory), /, (d.name))"
                 method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
 
-                schedule = monitor_diskspace, 15, 60, ((close_low_diskspace, 1000M))
-                schedule = watch_load, 11, 10, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
-                schedule = watch_start, 10, 10, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
+                schedule = monitor_diskspace, 60, 60, ((close_low_diskspace, 1000M))
+                schedule = watch_load, 15, 60, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
+                schedule = watch_start, 15, 60, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
 
                 # system.daemon.set = true
                 network.scgi.open_local = (cat,(session.path),rpc.socket)
@@ -81,17 +81,17 @@ in
                 print = (cat, "Logging to ", (cfg.logfile))
                 log.open_file = "log", (cfg.logfile)
 
-                # notify
                 method.insert = d.notify_message, simple, "cat=$d.name=, \": finished downloading\""
-                method.set_key = event.download.finished,notify_me,"execute=${pkgs.libnotify}/bin/notify-send,--icon=media-downloader,rtorrent,$d.notify_message="
+                method.set_key = event.download.finished, notify_me, "execute=${pkgs.libnotify}/bin/notify-send,--icon=application-x-bittorrent,rtorrent,$d.notify_message="
 
-                # move finished data to download
-                method.insert = d.get_finished_dir, simple, "cat=~/download/,$d.custom1="
-                method.insert = d.move_to_complete, simple, "d.directory.set=$argument.1=; execute=mkdir,-p,$argument.1=; execute=mv,-u,$argument.0=,$argument.1=; d.save_full_session="
-                method.set_key = event.download.finished,move_finished_file,"d.move_to_complete=$d.data_path=,$d.get_finished_dir="
-
-                # remove torrent after finishing
-                method.set_key = event.download.finished,remove_torrent,"execute=sleep,8; d.erase="
+                method.insert.value = event.download.finished_delayed.interval, 30
+                view.add = finished_delayed
+                view.persistent = finished_delayed
+                method.insert = event.download.finished_delayed, multi|rlookup|static
+                method.set_key = event.download.finished, !add_to_finished_delayed, "d.views.push_back_unique = finished_delayed; view.filter_download = finished_delayed"
+                method.set_key = event.download.finished_delayed, !remove_from_finished_delayed, "d.views.remove = finished_delayed; view.filter_download = finished_delayed"
+                schedule = event.download.finished_delayed, 60, 30, ((d.multicall2, finished_delayed, "branch=\"elapsed.greater=(d.timestamp.finished),(event.download.finished_delayed.interval)\", event.download.finished_delayed="))
+                method.set_key = event.download.finished_delayed, erase_torrent, "d.erase="
 
                 # color
                 ui.color.title.set = "141 on 237"
