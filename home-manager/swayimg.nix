@@ -10,19 +10,19 @@ in
 
             initLua = "
                 swayimg.overlay = true
-                swayimg.viewer.default_position = 'center'
-                swayimg.viewer.autopos = 'center'
-                swayimg.viewer.default_scale = 'fill'
+                swayimg.viewer.default_position = \"center\"
+                swayimg.viewer.autopos = \"center\"
+                swayimg.viewer.default_scale = \"optimal\"
                 swayimg.viewer.set_image_background(0xff000000)
                 swayimg.viewer.set_window_background(0x00000000)
                 swayimg.decoration = false
-                swayimg.text.font = 'Roboto'
+                swayimg.text.font = \"Roboto\"
                 swayimg.text.size = 12
 
-                swayimg.viewer.on_key('q', function()
+                swayimg.viewer.on_key(\"q\", function()
                     swayimg.exit()
                 end)
-                swayimg.viewer.on_key('Escape', function()
+                swayimg.viewer.on_key(\"Escape\", function()
                     swayimg.exit()
                 end)
             ";
