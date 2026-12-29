@@ -28,7 +28,7 @@ let
 
 
             function notify {
-                $NOTIFY --icon="media-downloader" "downmovie" "$1"
+                $NOTIFY --icon="transmission" "downmovie" "$1"
             }
 
 
