@@ -39,7 +39,6 @@
 
 
 #vomnibar li {
-    font-family: MiSans !important;
     color: #f8f8f2 !important;
     position: relative !important;
     display: list-item !important;
@@ -47,18 +46,19 @@
     height: auto !important;
 }
 
-
 #vomnibar li .top-half {
+    font-family: Roboto, vivo Sans !important;
     font-size: 15px !important;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
     overflow: visible !important;
 }
 
 
 #vomnibar li .bottom-half {
-    font-size: 13px !important;
+    font-family: Fira Sans !important;
+    font-size: 12px !important;
     font-weight: 400 !important;
-    font-family: Roboto !important;
+    padding-left: 4px !important;
 }
 
 
@@ -74,13 +74,13 @@
 
 
 #vomnibar li .match {
-    font-weight: 300 !important;
+    font-weight: 500 !important;
     color: #ffb86c !important;
 }
 
 
 #vomnibar li em, #vomnibar li .title {
-    font-weight: 300;
+    font-weight: 400;
     color: #f8f8f2 !important;
 }
 
