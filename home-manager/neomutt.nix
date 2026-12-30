@@ -193,14 +193,14 @@ in
                 color        quoted5                color108        default
                 color        search                 color234        default
                 color        signature              color108        default
-                color        status                 color141        color237
+                color        status                 color141        color236
                 color        tilde                  color231        default
                 color        tree                   color141        default
                 color        underline              color223        default
 
                 color        sidebar_divider        color13         default
                 color        sidebar_new            color6          default
-                color        sidebar_indicator      color9          color237
+                color        sidebar_indicator      color9          color236
                 color        sidebar_highlight      color142        default
 
                 color        index                  color117        default     ~U
