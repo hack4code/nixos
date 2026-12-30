@@ -44,11 +44,6 @@ in
                     timeFormat = "2006-01-02";
                     shortTimeFormat = "15:04";
                 };
-
-                update = {
-                    method = "never";
-                    days = 36500;
-                };
             };
         };
     };
