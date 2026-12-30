@@ -38,15 +38,14 @@ in
                 throttle.min_peers.seed.set = 30
                 throttle.max_peers.seed.set = 80
                 trackers.numwant.set = 80
+                method.insert = cfg.basedir,  private|const|string, (cat, "${rtorrentConfigDir}/")
+                method.insert = cfg.download, private|const|string, (cat, "${rtorrentDownloadDir}/", "downloading/")
+                method.insert = cfg.logs,     private|const|string, (cat, "${rtorrentDataDir}/", "log/")
+                method.insert = cfg.logfile,  private|const|string, (cat, (cfg.logs), "rtorrent-", (system.time), ".log")
+                method.insert = cfg.session,  private|const|string, (cat, "${rtorrentDataDir}/", "session/")
+                method.insert = cfg.watch,    private|const|string, (cat, "${rtorrentDownloadDir}/", "watch/")
 
-                method.insert = cfg.basedir,  private|const|string, (cat,"${rtorrentConfigDir}/")
-                method.insert = cfg.download, private|const|string, (cat,"${rtorrentDownloadDir}/", "downloading/")
-                method.insert = cfg.logs,     private|const|string, (cat,"${rtorrentDataDir}/","log/")
-                method.insert = cfg.logfile,  private|const|string, (cat,(cfg.logs),"rtorrent-",(system.time),".log")
-                method.insert = cfg.session,  private|const|string, (cat,"${rtorrentDataDir}/","session/")
-                method.insert = cfg.watch,    private|const|string, (cat,"${rtorrentDownloadDir}/","watch/")
-
-                execute.throw = sh, -c, (cat, "mkdir -p \"",(cfg.download),"\" ", "\"",(cfg.logs),"\" ", "\"",(cfg.session),"\" ", "\"",(cfg.watch),"/load\" ", "\"",(cfg.watch),"/start\" ")
+                execute.throw = sh, -c, (cat, "mkdir -p \"", (cfg.download), "\" ", "\"", (cfg.logs), "\" ", "\"", (cfg.session), "\" ", "\"", (cfg.watch), "/load\" ", "\"", (cfg.watch), "/start\" ")
 
                 pieces.memory.max.set = 1800M
 
@@ -54,13 +53,13 @@ in
                 directory.default.set = (cat, (cfg.download))
                 log.execute = (cat, (cfg.logs), "execute.log")
                 log.xmlrpc = (cat, (cfg.logs), "rpc.log")
-                execute.nothrow = sh, -c, (cat, "echo >", (session.path), "rtorrent.pid", " ",(system.pid))
+                execute.nothrow = sh, -c, (cat, "echo >", (session.path), "rtorrent.pid", " ", (system.pid))
 
                 system.umask.set = 0027
                 system.cwd.set = (directory.default)
                 network.http.dns_cache_timeout.set = 25
                 pieces.hash.on_completion.set = yes
-                view.sort_current = seeding, greater=d.ratio=
+                # view.sort_current = seeding, greater=d.ratio=
                 keys.layout.set = qwerty
 
                 network.rpc.use_xmlrpc.set = false
@@ -70,19 +69,19 @@ in
                 method.insert = d.data_path, simple, "if=(d.is_multi_file), (cat, (d.directory), /), (cat, (d.directory), /, (d.name))"
                 method.insert = d.session_file, simple, "cat=(session.path), (d.hash), .torrent"
 
-                schedule = monitor_diskspace, 60, 60, ((close_low_diskspace, 1000M))
-                schedule = watch_load, 15, 60, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
-                schedule = watch_start, 15, 60, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
+                schedule = monitor_diskspace, 60, 90, ((close_low_diskspace, 8000M))
+                # schedule = watch_load, 15, 90, ((load.verbose, (cat, (cfg.watch), "load/*.torrent")))
+                # schedule = watch_start, 15, 90, ((load.start_verbose, (cat, (cfg.watch), "start/*.torrent")))
 
                 # system.daemon.set = true
-                network.scgi.open_local = (cat,(session.path),rpc.socket)
-                execute.nothrow = chmod,770,(cat,(session.path),rpc.socket)
+                network.scgi.open_local = (cat, (session.path), rpc.socket)
+                execute.nothrow = chmod, 770, (cat, (session.path), rpc.socket)
 
                 print = (cat, "Logging to ", (cfg.logfile))
                 log.open_file = "log", (cfg.logfile)
 
-                method.insert = d.notify_message, simple, "cat=$d.name=, \": finished downloading\""
-                method.set_key = event.download.finished, notify_me, "execute=${pkgs.libnotify}/bin/notify-send,--icon=application-x-bittorrent,rtorrent,$d.notify_message="
+                method.insert = d.notify_message, simple, "cat = $d.name=, \": finished downloading\""
+                method.set_key = event.download.finished, notify_me, "execute = ${pkgs.libnotify}/bin/notify-send, --icon=application-x-bittorrent, rtorrent, $d.notify_message="
 
                 method.insert.value = event.download.finished_delayed.interval, 30
                 view.add = finished_delayed
@@ -94,8 +93,8 @@ in
                 method.set_key = event.download.finished_delayed, erase_torrent, "d.erase="
 
                 # color
-                ui.color.title.set = "141 on 237"
-                ui.color.footer.set = "141 on 237"
+                ui.color.title.set = "141 on 236"
+                ui.color.footer.set = "141 on 236"
                 ui.color.focus.set = "reverse"
                 ui.color.label.set = ""
                 ui.color.complete.set = "green"
