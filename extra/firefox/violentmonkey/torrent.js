@@ -74,16 +74,6 @@ function send_torrent(button, app, magnet) {
 
 
 function add_app_button(app, p, ind, magnet, button_text) {
-    const CSS_BUTTON = {
-        "margin": "0 2px 0 2px",
-        "display": "inline-block",
-        "font-family": "Twitter Color Emoji",
-        "text-align": "center"
-    };
-    const CSS_PARENT = {
-        "align-items": "center",
-        "place-items": "center"
-    };
     const id = app + "_" + ind;
     const selector = 'a[id^="' + app + '_"]';
 
@@ -92,14 +82,22 @@ function add_app_button(app, p, ind, magnet, button_text) {
         "text": button_text,
         "data-magnet": magnet
     });
-    button.css(CSS_BUTTON);
+    button.css({
+        "margin": "0 2px 0 2px",
+        "display": "inline-block",
+        "font-family": "Twitter Color Emoji",
+        "text-align": "center"
+    });
     button.click(function() {
         const magnet = $(this).data("magnet");
         send_torrent($(this), app, magnet);
     });
 
     if (p.find(selector).length === 0) {
-        p.css(CSS_PARENT);
+        p.css({
+            "align-items": "center",
+            "place-items": "center"
+        });
         p.append(button);
     };
 }
