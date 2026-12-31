@@ -33,6 +33,7 @@ __all__ = [
     "open_image_with_swayimg",
     "move_container_to_workspace",
     "init_workspaces",
+    "resume_lock",
     "resume_ncmpcpp",
     "resume_system",
     "idle_system",
@@ -219,7 +220,9 @@ def current_focused_workspace() -> Con | None:
     )
 
 
-def find_workspace_by_name(name: str) -> Con | None:
+def find_workspace_by_name(name: str | int) -> Con | None:
+    if isinstance(name, int):
+        name = str(name)
     workspaces = I3.get_tree().workspaces()
     return next(
         (workspace for workspace in workspaces if workspace.name == name),
@@ -228,7 +231,7 @@ def find_workspace_by_name(name: str) -> Con | None:
 
 
 def find_floating_container_by_app_id(app_id: str,
-                                      workspace: str | Con | None
+                                      workspace: str | int | Con | None
                                       ) -> Con | None:
     def find(workspace: Con) -> Con | None:
         return next(
@@ -241,7 +244,7 @@ def find_floating_container_by_app_id(app_id: str,
         case Con():
             return find(workspace)
 
-        case str():
+        case str() | int():
             if (workspace := find_workspace_by_name(workspace)) is not None:
                 return find(workspace)
 
@@ -251,12 +254,10 @@ def find_floating_container_by_app_id(app_id: str,
                     return container
 
 
-def find_container_by_app_id(app_id: str,
-                             workspace: str | Con | None = None) -> Con | None:
+def find_container_by_app_id(app_id: str, workspace: str | int | Con | None = None) -> Con | None:
     def find(workspace: Con) -> Con | None:
         return next(
-            (container for container in workspace.leaves()
-             if container.app_id == app_id),
+            (container for container in workspace.leaves() if container.app_id == app_id),
             None
         )
 
@@ -264,7 +265,7 @@ def find_container_by_app_id(app_id: str,
         case Con():
             return find(workspace)
 
-        case str():
+        case str() | int():
             if (workspace := find_workspace_by_name(workspace)) is not None:
                 return find_container_by_app_id(app_id, workspace)
 
@@ -564,7 +565,6 @@ def restart_container_linode() -> None:
         time.sleep(0.2)
         if find_container_by_app_id("linode", "0") is None:
             break
-    time.sleep(2)
     container_ncmpcpp.command(f"focus;splitv;{command_linode}")
     if (container_linode :=
             find_container_after_start("linode", "0")) is None:
@@ -573,6 +573,10 @@ def restart_container_linode() -> None:
         f"swap container with con_id {container_linode.id}"
      )
     container_ncmpcpp.command(f"focus;resize set height {ncmpcpp_height}")
+    if (container_kitty := find_container_by_app_id("kitty", "5")) is not None:
+        container_kitty.command("focus")
+    elif (container_firefox := find_container_by_app_id("firefox", "1")) is not None:
+        container_firefox.command("focus")
 
 
 def find_linode_tab_id() -> int | None:
@@ -668,13 +672,17 @@ def set_monitor_power(monitor: Monitor, state: MonitorState) -> None:
         raise SwayIpcError("monitor {monitor} not exists")
 
 
+def resume_lock() -> None:
+    if (container_kitty := find_container_by_app_id("kitty", "5")) is not None:
+        container_kitty.command("focus")
+    elif (container_firefox := find_container_by_app_id("firefox", "1")) is not None:
+        container_firefox.command("focus")
+
+
 def resume_system() -> None:
-    workspace_focus = current_focused_workspace() or "1"
     restart_container_linode()
-    resume_ncmpcpp()
-    focus_workspace(workspace_focus)
-    move_cursor_to_workspace_0()
     send_esc_to_linode()
+    resume_ncmpcpp()
 
 
 def idle_system() -> None:

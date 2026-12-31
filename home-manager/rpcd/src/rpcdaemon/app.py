@@ -44,6 +44,7 @@ from .sway import (
     set_container_disable_fullscreen,
     set_container_toggle_fullscreen,
     open_image_with_swayimg,
+    resume_lock,
     resume_ncmpcpp,
     resume_system,
     idle_system,
@@ -420,6 +421,12 @@ def system_fullscreen_enable(fs: Fullscreen):
 def system_fullscreen_disable(fs: Fullscreen):
     app_id = fs.app_id
     set_container_disable_fullscreen(app_id)
+    return {"status": "success"}
+
+
+@app.get("/lock/resume")
+def lock_resume():
+    resume_lock()
     return {"status": "success"}
 
 
