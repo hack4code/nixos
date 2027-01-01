@@ -22,6 +22,7 @@ in
                 swayimg.viewer.on_key(\"q\", function()
                     swayimg.exit()
                 end)
+
                 swayimg.viewer.on_key(\"Escape\", function()
                     swayimg.exit()
                 end)
