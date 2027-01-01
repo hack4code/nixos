@@ -371,7 +371,7 @@ in
                         user_pref("font.name.serif.zh-CN", "WenYuan Serif SC");
                         user_pref("font.name.serif.zh-TW", "Source Han Serif TC");
                         user_pref("font.name.serif.zh-HK", "Source Han Serif HC");
-                        user_pref("font.name.monospace.x-western", "Intel One Mono");
+                        user_pref("font.name.monospace.x-western", "JetBrains Mono");
                         user_pref("font.name.monospace.zh-CN", "vivo Sans");
                         user_pref("font.name.monospace.zh-TW", "vivo Sans TC");
                         user_pref("font.name.monospace.zh-HK", "vivo Sans");
