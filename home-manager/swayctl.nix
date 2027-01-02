@@ -2,9 +2,6 @@
 
 let
     userName = config.userName;
-    bgThinkpad = config.bgThinkpad;
-    bgLock = config.bgLock;
-    monitorThinkpad = config.monitorThinkpad;
 in
 {
     home-manager.users.${userName} = {
@@ -28,49 +25,13 @@ in
                         noctalia-ipc = "noctalia-shell ipc call";
                     in
                     ''
-                        function lock {
-                            # ${noctalia-ipc} wallpaper set "${bgLock}" ${monitorThinkpad}
-                            pkill cmatrix
-                        }
-
-
-                        function resume_ncmpcpp {
-                            curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/ncmpcpp/resume'
-                        }
-
-
                         function resume_system {
                             curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/system/resume'
                         }
 
 
-                        function resume_kremap {
-                            local n=0
-
-                            while true; do
-                                if ((n == 180)); then
-                                    return
-                                fi
-
-                                if lsusb | grep -q -F CHERRY; then
-                                    break
-                                fi
-
-                                sleep 2s
-                                n=$((n+1))
-                            done
-                            sudo systemctl restart kremap.service
-                        }
-
-
                         function resume_lock {
-                            # ${noctalia-ipc} wallpaper set "${bgThinkpad}" ${monitorThinkpad}
-                            resume_ncmpcpp
-                        }
-
-
-                        function resume_suspend {
-                            resume_system
+                            curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/lock/resume'
                         }
 
 
@@ -81,18 +42,6 @@ in
 
                         function shutdown {
                             systemctl poweroff
-                        }
-
-
-                        function check_before_sleep {
-                            while pgrep downmovie || pgrep syncdrive || pgrep vps || pgrep rtorrent || pgrep ffmpeg || pgrep nixos-rebuild || pgrep axel; do
-                                sleep 300s
-                            done
-                        }
-
-
-                        function system_sleep {
-                            curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/system/sleep'
                         }
 
 
@@ -130,9 +79,11 @@ in
                             curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/system/launch/floatingkitty'
                         }
 
+
                         function toggle_btop {
                             curl -s -o /dev/null -X GET 'http://127.0.0.1:8080/system/toggle/btop'
                         }
+
 
                         function camer_pid {
                             # shellcheck disable=SC2009
@@ -150,31 +101,23 @@ in
                                 ;;
 
                             lock)
-                                lock
                                 ;;
 
                             resume)
                                 case "$2" in
                                     lock)
+                                        pkill cmatrix
                                         resume_lock
                                         ;;
 
-                                    sleep)
-                                        ;;
-
                                     suspend)
-                                        resume_suspend
+                                        pkill cmatrix
+                                        resume_system
                                         ;;
 
                                     *)
                                         ;;
                                 esac
-                                ;;
-
-                            suspend)
-                                check_before_sleep
-                                system_sleep
-                                systemctl sleep
                                 ;;
 
                             mpd)
