@@ -275,8 +275,8 @@ in
                         user_pref("browser.onboarding.enabled", false);
 
                         /* translations */
-                        user_pref("browser.translations.enable", true);
-                        user_pref("browser.translations.automaticallyPopup", true);
+                        user_pref("browser.translations.enable", false);
+                        user_pref("browser.translations.automaticallyPopup", false);
 
                         /* concurrency */
                         user_pref("dom.maxHardwareConcurrency", 4);
