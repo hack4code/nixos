@@ -11,7 +11,7 @@
 // @match           https://uindex.org/*
 // @match           https://fitgirl-repacks.site/*
 // @match           https://ext.to/*
-// @icon            https://transmissionbt.com/favicon.ico
+// @icon            https://transmissionbt.com/assets/images/icons/1024.png
 // @require         https://cdn.jsdelivr.net/npm/@violentmonkey/dom@2
 // @require         https://code.jquery.com/jquery-4.1.0.min.js
 // @run-at          document-end
