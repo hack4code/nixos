@@ -3,7 +3,7 @@
 // @namespace       Violentmonkey Scripts
 // @version         4.3
 // @description     Add a button in torrent sites to support adding torrent to Transmission|Rtorrent directly
-// @author          Liu Wei
+// @author          code4hack
 // @match           https://thepiratebay.org/*
 // @match           http://piratebay*.onion/*
 // @match           https://nyaa.si/*

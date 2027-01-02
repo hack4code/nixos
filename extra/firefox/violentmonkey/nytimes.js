@@ -3,7 +3,7 @@
 // @namespace        Violentmonkey Scripts
 // @version          1.1
 // @description      English & Chinese
-// @author           Liu Wei
+// @author           code4hack
 // @match            https://cn.nytimes.com/*
 // @icon             https://cn.nytimes.com/favicon.ico
 // @require          https://code.jquery.com/jquery-4.1.0.min.js

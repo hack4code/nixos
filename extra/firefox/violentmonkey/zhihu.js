@@ -3,7 +3,7 @@
 // @namespace      Violentmonkey Scripts
 // @version        1.3
 // @description    Adjust content width
-// @author         Liu Wei
+// @author         code4hack
 // @match          https://*.zhihu.com/*
 // @icon           https://static.zhihu.com/heifetz/assets/apple-touch-icon-152.81060cab.png
 // @require        https://cdn.jsdelivr.net/npm/@violentmonkey/dom@2

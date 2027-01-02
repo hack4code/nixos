@@ -3,7 +3,7 @@
 // @namespace       Violentmonkey Scripts
 // @version         6.3
 // @description     YouTube
-// @author          Liu Wei
+// @author          code4hack
 // @match           https://www.youtube.com/*
 // @icon            https://www.youtube.com/s/desktop/a7eea984/img/favicon_144x144.png
 // @run-at          document-end

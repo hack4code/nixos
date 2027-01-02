@@ -3,7 +3,7 @@
 // @namespace      Violentmonkey Scripts
 // @version        1.2
 // @description    Remove Ads
-// @author         Liu Wei
+// @author         code4hack
 // @match          https://*.solidot.org/*
 // @icon           https://www.solidot.org/favicon.ico
 // @require        https://cdn.jsdelivr.net/npm/@violentmonkey/dom@2
