@@ -358,29 +358,29 @@ in
                         }
                         vim.lsp.enable('pyright')
 
-                        vim.lsp.config['ruff'] = {
-                            init_options = {
-                                settings = {
-                                    configuration = {
-                                        lint = {
-                                            unfixable = { 'F401' },
-                                            ['extend-select'] = { 'TID251' },
-                                            ['flake8-tidy-imports'] = {
-                                                ['banned-api'] = {
-                                                    ['typing.TypedDict'] = {
-                                                        msg = 'Use `typing_extensions.TypedDict` instead'
-                                                    }
-                                                }
-                                            }
-                                        },
-                                        format = {
-                                            ['quote-style'] = 'single'
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        vim.lsp.enable('ruff')
+                        -- vim.lsp.config['ruff'] = {
+                        --     init_options = {
+                        --         settings = {
+                        --             configuration = {
+                        --                 lint = {
+                        --                     unfixable = { 'F401' },
+                        --                     ['extend-select'] = { 'TID251' },
+                        --                     ['flake8-tidy-imports'] = {
+                        --                         ['banned-api'] = {
+                        --                             ['typing.TypedDict'] = {
+                        --                                 msg = 'Use `typing_extensions.TypedDict` instead'
+                        --                             }
+                        --                         }
+                        --                     }
+                        --                 },
+                        --                 format = {
+                        --                     ['quote-style'] = 'single'
+                        --                 }
+                        --             }
+                        --         }
+                        --     }
+                        -- }
+                        -- vim.lsp.enable('ruff')
 
                         vim.lsp.config['bashls'] = {
                             cmd = { 'bash-language-server', 'start' },
