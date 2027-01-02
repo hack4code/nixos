@@ -84,12 +84,13 @@ in
                             action = "lock";
                             enabled = true;
                             timeout = 300;
+                            resume_command = "swayctl resume lock";
                         };
 
                         screen-off = {
                             action = "screen_off";
                             enabled = true;
-                            timeout = 3600;
+                            timeout = 900;
                         };
 
                         lock-and-suspend = {
