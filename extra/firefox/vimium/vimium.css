@@ -28,22 +28,20 @@
 
 
 #vomnibar ul {
-    background-color: #44475a !important;
     list-style: none !important;
-    margin-top: 1px !important;
-    margin-bottom: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    background-color: #44475a !important;
+    margin: 1px 0 0 0 !important;
     padding: 0 !important;
 }
 
 
 #vomnibar li {
     color: #f8f8f2 !important;
+    height: auto !important;
     position: relative !important;
     display: list-item !important;
     border-bottom: 1px solid #6272a4 !important;
-    height: auto !important;
+    padding-left: 0 !important;
 }
 
 #vomnibar li .top-half {
